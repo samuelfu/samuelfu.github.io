@@ -83,7 +83,12 @@ body {
   color: #666666;
   line-height: 1.7;
   letter-spacing: -0.01em;
-  margin: 0 0 14px 0;
+  margin: 0 0 16px 0;
+}
+
+.section-break {
+  margin-top: 24px !important;
+  margin-bottom: 24px !important;
 }
 
 .hoverable-text {
