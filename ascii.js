@@ -50,7 +50,7 @@
           ch = "\\";
         }
 
-        ctx.globalAlpha = 0.4;
+        ctx.globalAlpha = 0.2 + 0.5 * Math.abs(Math.sin(S + 0.5 * t));
         ctx.fillText(ch, drawX, drawY);
       }
     }
