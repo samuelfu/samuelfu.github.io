@@ -14,24 +14,54 @@
   canvas.height = LOGICAL_SIZE * dpr;
   ctx.scale(dpr, dpr);
 
-  function renderGrid() {
+  let t = 0;
+
+  function drawFlowyAscii() {
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
+
     ctx.font = "10px monospace";
     ctx.textBaseline = "middle";
     ctx.textAlign = "center";
     ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
 
     for (let row = 0; row < ROWS; row++) {
-      const drawY = row * CELL_H + 5;
+      const y = row * CELL_H;
+      const drawY = y + 5;
+
       for (let col = 0; col < COLS; col++) {
-        const drawX = col * CELL_W + CELL_W / 2;
-        ctx.globalAlpha = 0.25;
-        ctx.fillText("'", drawX, drawY);
+        const x = col * CELL_W;
+        const drawX = x + CELL_W / 2;
+
+        const S = Math.atan2(
+          30 * Math.sin(0.02 * y + 0.6 * t),
+          40 * Math.cos(0.015 * x + 0.4 * t)
+        );
+        const angleMod = S % (2 * Math.PI);
+
+        let ch;
+        if (angleMod < Math.PI / 4 || angleMod > (7 * Math.PI) / 4) {
+          ch = "'";
+        } else if (angleMod < (3 * Math.PI) / 4) {
+          ch = "/";
+        } else if (angleMod < (5 * Math.PI) / 4) {
+          ch = ",";
+        } else {
+          ch = "\\";
+        }
+
+        ctx.globalAlpha = 0.4;
+        ctx.fillText(ch, drawX, drawY);
       }
     }
     ctx.globalAlpha = 1;
   }
 
-  renderGrid();
+  function loop() {
+    t += 0.015;
+    drawFlowyAscii();
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
 })();
