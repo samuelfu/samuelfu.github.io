@@ -30,6 +30,8 @@
       const drawY = y + 5;
       const d = Math.abs(y - 275);
       const k = 50 * Math.sin(0.8 * t - 0.02 * d);
+      const inDotBand = row > 16.5 && row < 38.5;
+      const sinYDot = inDotBand ? Math.sin(0.03 * y - 0.8 * t) : 0;
 
       for (let col = 0; col < COLS; col++) {
         const x = col * CELL_W;
@@ -52,6 +54,10 @@
           ch = ",";
         } else {
           ch = "\\";
+        }
+
+        if (inDotBand && Math.sin(0.02 * x + 1.2 * t) * sinYDot > 0.7) {
+          ch = ".";
         }
 
         ctx.globalAlpha = 0.2 + 0.5 * Math.abs(Math.sin(S + 0.5 * t));
