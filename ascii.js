@@ -158,7 +158,18 @@
       if (activeKey === key) activeKey = null;
       drawFrame(false);
     });
-
+    el.addEventListener("focus", () => {
+      activeKey = key;
+      drawFrame(false);
+    });
+    el.addEventListener("blur", () => {
+      if (activeKey === key) activeKey = null;
+      drawFrame(false);
+    });
+    el.addEventListener("click", () => {
+      pinnedKey = pinnedKey === key ? null : key;
+      drawFrame(false);
+    });
   });
 
   function loop() {
