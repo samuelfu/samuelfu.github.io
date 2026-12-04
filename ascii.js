@@ -148,6 +148,19 @@
     drawFlowyAscii();
   }
 
+  document.querySelectorAll(".hoverable-text[data-image]").forEach((el) => {
+    const key = el.getAttribute("data-image");
+    el.addEventListener("mouseenter", () => {
+      activeKey = key;
+      drawFrame(false);
+    });
+    el.addEventListener("mouseleave", () => {
+      if (activeKey === key) activeKey = null;
+      drawFrame(false);
+    });
+
+  });
+
   function loop() {
     drawFrame(true);
     requestAnimationFrame(loop);
