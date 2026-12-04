@@ -14,7 +14,60 @@
   canvas.height = LOGICAL_SIZE * dpr;
   ctx.scale(dpr, dpr);
 
+  const IMAGE_SOURCES = {
+    cello: {
+      src: "images/cello.jpg",
+      focalX: 0.45,
+      focalY: 0.4
+    }
+  };
+
+  const loadedImages = {};
+
+  function computeCoverRect(imgW, imgH, boxW, boxH, focalX = 0.5, focalY = 0.5) {
+    const imgAspect = imgW / imgH;
+    const boxAspect = boxW / boxH;
+    let sx = 0;
+    let sy = 0;
+    let sw = imgW;
+    let sh = imgH;
+
+    if (imgAspect > boxAspect) {
+      sw = imgH * boxAspect;
+      sx = (imgW - sw) * focalX;
+    } else {
+      sh = imgW / boxAspect;
+      sy = (imgH - sh) * focalY;
+    }
+
+    return { sx, sy, sw, sh };
+  }
+
+  Object.entries(IMAGE_SOURCES).forEach(([key, meta]) => {
+    const img = new Image();
+    img.onload = () => {
+      loadedImages[key] = {
+        img,
+        drawRect: computeCoverRect(
+          img.naturalWidth,
+          img.naturalHeight,
+          LOGICAL_SIZE,
+          LOGICAL_SIZE,
+          meta.focalX,
+          meta.focalY
+        )
+      };
+    };
+    img.src = meta.src;
+  });
+
+  let activeKey = null;
+  let pinnedKey = null;
   let t = 0;
+
+  function currentKey() {
+    return activeKey || pinnedKey;
+  }
 
   function drawFlowyAscii() {
     ctx.fillStyle = "#ffffff";
@@ -67,9 +120,36 @@
     ctx.globalAlpha = 1;
   }
 
-  function loop() {
-    t += 0.015;
+  function drawFrame(advance = true) {
+    if (advance) {
+      t += 0.015;
+    }
+
+    const key = currentKey();
+    if (key && loadedImages[key]) {
+      const { img, drawRect } = loadedImages[key];
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
+      ctx.drawImage(
+        img,
+        drawRect.sx,
+        drawRect.sy,
+        drawRect.sw,
+        drawRect.sh,
+        0,
+        0,
+        LOGICAL_SIZE,
+        LOGICAL_SIZE
+      );
+      return;
+    }
+
     drawFlowyAscii();
+  }
+
+  function loop() {
+    drawFrame(true);
     requestAnimationFrame(loop);
   }
 
