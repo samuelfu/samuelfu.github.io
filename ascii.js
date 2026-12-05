@@ -18,7 +18,7 @@
     cello: {
       src: "images/cello.jpg",
       focalX: 0.45,
-      focalY: 0.4
+      focalY: 0.28
     }
   };
 
