@@ -170,3 +170,38 @@ body {
 .footer-link:hover::after {
   transform: scaleX(1);
 }
+
+@media (max-width: 1024px) {
+  .content-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 28px 20px;
+  }
+
+  .animation-container {
+    width: min(550px, calc(100vw - 40px));
+    height: min(550px, calc(100vw - 40px));
+  }
+
+  .text-container {
+    max-width: 550px;
+    width: 100%;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-text {
+    font-size: 15px;
+  }
+
+  .footer {
+    gap: 30px;
+    padding: 30px 20px;
+  }
+
+  .footer-link {
+    font-size: 13px;
+  }
+}
