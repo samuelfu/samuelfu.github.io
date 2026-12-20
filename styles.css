@@ -206,6 +206,15 @@ body {
   }
 }
 
+.hoverable-text:focus-visible,
+.company-link:focus-visible,
+.footer-link:focus-visible,
+.back-link:focus-visible {
+  outline: 1px solid #10b981;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 /* Editorial article & talk pages */
 .article-main {
   flex: 1 1 auto;
