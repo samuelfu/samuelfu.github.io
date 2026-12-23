@@ -105,55 +105,6 @@ body {
   border-bottom-color: var(--ink-primary);
 }
 
-/* Instant website preview popover on underlined company links */
-.preview-link {
-  position: relative;
-  display: inline-block;
-}
-
-.link-preview {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 12px);
-  transform: translateX(-50%);
-  width: 268px;
-  background: #ffffff;
-  border: 1px solid #e5e5e3;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.13);
-  overflow: hidden;
-  display: none;
-  pointer-events: none;
-  z-index: 40;
-}
-
-.preview-link:hover .link-preview,
-.preview-link:focus-visible .link-preview {
-  display: block;
-}
-
-.link-preview-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 5px 9px;
-  background: #fafafa;
-  border-bottom: 1px solid #eaeae8;
-  font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: #666666;
-  line-height: 1.2;
-}
-
-.link-preview img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
-}
-
 /* Instant hover cello photo popover */
 .cello-trigger {
   position: relative;
@@ -611,10 +562,6 @@ body {
 }
 
 @media (max-width: 720px) {
-  .link-preview {
-    display: none !important;
-  }
-
   .editorial-container {
     padding: 48px 20px 56px;
   }
