@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samuel Fu's outdoor running progress over the last 6 months while training for his first half marathon.">
+  <title>Training for My First Half Marathon — Samuel Fu</title>
+  <link rel="canonical" href="https://www.samuelfu.com/halfmarathon/">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="app">
+    <main class="article-main">
+      <article class="article-container">
+        <div class="article-topbar">
+          <a class="back-link" href="/">← back</a>
+          <span class="tag tag--running">Running</span>
+        </div>
+
+        <header class="article-header">
+          <h1 class="article-title">Training for My First Half Marathon</h1>
+
+          <div class="article-banner">
+            <svg class="article-banner-art" viewBox="0 0 800 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract rising stride waves banner">
+              <defs>
+                <linearGradient id="hm-banner-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f7f5f0"/>
+                  <stop offset="52%" stop-color="#f1f5f2"/>
+                  <stop offset="100%" stop-color="#e8f0ec"/>
+                </linearGradient>
+                <filter id="hm-b58" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="600">
+                  <feGaussianBlur stdDeviation="54"/>
+                </filter>
+                <filter id="hm-b26" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="600">
+                  <feGaussianBlur stdDeviation="26"/>
+                </filter>
+                <filter id="hm-b16" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="600">
+                  <feGaussianBlur stdDeviation="16"/>
+                </filter>
+                <filter id="hm-grain" x="0%" y="0%" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="97" stitchTiles="stitch"/>
+                  <feColorMatrix type="saturate" values="0"/>
+                </filter>
+              </defs>
+              <rect width="800" height="180" fill="url(#hm-banner-bg)"/>
+              <ellipse cx="160" cy="120" rx="220" ry="120" fill="#f3d5b7" opacity="0.52" filter="url(#hm-b58)"/>
+              <ellipse cx="640" cy="65" rx="230" ry="120" fill="#bed9cf" opacity="0.58" filter="url(#hm-b58)"/>
+              <path d="M -30 150 C 200 140, 440 100, 830 28" fill="none" stroke="#6aa396" stroke-width="64" stroke-linecap="round" opacity="0.64" filter="url(#hm-b26)"/>
+              <path d="M -30 165 C 240 155, 500 118, 830 62" fill="none" stroke="#e48458" stroke-width="48" stroke-linecap="round" opacity="0.62" filter="url(#hm-b26)"/>
+              <circle cx="620" cy="62" r="46" fill="#fff7ec" opacity="0.72" filter="url(#hm-b16)"/>
+              <rect width="800" height="180" filter="url(#hm-grain)" opacity="0.14"/>
+            </svg>
+            <div class="article-banner-bar">
+              <span class="article-banner-source">
+                <span class="card-pub-mark">Outdoor Runs · Strava</span>
+              </span>
+              <span class="article-banner-date">Last 6 Months</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="article-section">
+          <h2 class="eyebrow">01 · Distance</h2>
+          <div class="chart-header">
+            <h3 class="chart-title">Run Distance Over Time</h3>
+            <p class="chart-subtitle">Outdoor runs (miles) with 4-run rolling average</p>
+          </div>
+          <div id="chart-distance" class="chart-frame"></div>
+        </section>
+
+        <section class="article-section">
+          <h2 class="eyebrow">02 · Pace</h2>
+          <div class="chart-header">
+            <h3 class="chart-title">Pace Progression (min/mi)</h3>
+            <p class="chart-subtitle">Higher is faster · dot size scales with distance · 4-run rolling average</p>
+          </div>
+          <div id="chart-pace" class="chart-frame"></div>
+        </section>
+
+        <section class="article-section">
+          <h2 class="eyebrow">03 · Volume</h2>
+          <div class="chart-header">
+            <h3 class="chart-title">Monthly Outdoor Volume</h3>
+            <p class="chart-subtitle">Total outdoor miles per month</p>
+          </div>
+          <div id="chart-monthly" class="chart-frame"></div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a class="footer-link" href="https://github.com/samuelfu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="footer-link" href="https://www.linkedin.com/in/samuelfu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="footer-link" href="https://twitter.com/samuelsfu" target="_blank" rel="noopener noreferrer">Twitter</a>
+        </div>
+        <span class="footer-note">SAMUELFU.COM</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="chart-tooltip" class="chart-tooltip"></div>
+
+  <script>
+    (() => {
+      const RUNS = [{"iso": "2026-07-08", "label": "Jul 08, 2026", "month": "2026-07", "time": "29:09", "dist": 2.7, "elev": 0, "pace_sec": 647.8, "pace": "10:48"}, {"iso": "2026-07-10", "label": "Jul 10, 2026", "month": "2026-07", "time": "38:57", "dist": 3.32, "elev": 0, "pace_sec": 703.9, "pace": "11:44"}, {"iso": "2026-07-15", "label": "Jul 15, 2026", "month": "2026-07", "time": "43:56", "dist": 3.64, "elev": 86, "pace_sec": 724.2, "pace": "12:04"}, {"iso": "2026-07-25", "label": "Jul 25, 2026", "month": "2026-07", "time": "47:03", "dist": 3.86, "elev": 56, "pace_sec": 731.3, "pace": "12:11"}, {"iso": "2026-07-29", "label": "Jul 29, 2026", "month": "2026-07", "time": "25:46", "dist": 2.37, "elev": 104, "pace_sec": 652.3, "pace": "10:52"}, {"iso": "2026-08-01", "label": "Aug 01, 2026", "month": "2026-08", "time": "59:41", "dist": 5.12, "elev": 69, "pace_sec": 699.4, "pace": "11:39"}, {"iso": "2026-08-15", "label": "Aug 15, 2026", "month": "2026-08", "time": "56:08", "dist": 5.13, "elev": 49, "pace_sec": 656.5, "pace": "10:57"}, {"iso": "2026-08-21", "label": "Aug 21, 2026", "month": "2026-08", "time": "12:25", "dist": 1.19, "elev": 126, "pace_sec": 626.1, "pace": "10:26"}, {"iso": "2026-08-27", "label": "Aug 27, 2026", "month": "2026-08", "time": "29:27", "dist": 2.64, "elev": 50, "pace_sec": 669.3, "pace": "11:09"}, {"iso": "2026-08-29", "label": "Aug 29, 2026", "month": "2026-08", "time": "1:23:11", "dist": 7.23, "elev": 59, "pace_sec": 690.3, "pace": "11:30"}, {"iso": "2026-09-06", "label": "Sep 06, 2026", "month": "2026-09", "time": "49:03", "dist": 4.49, "elev": 118, "pace_sec": 655.5, "pace": "10:55"}, {"iso": "2026-09-07", "label": "Sep 07, 2026", "month": "2026-09", "time": "56:10", "dist": 5.11, "elev": 218, "pace_sec": 659.5, "pace": "10:59"}, {"iso": "2026-09-07", "label": "Sep 07, 2026", "month": "2026-09", "time": "23:52", "dist": 1.97, "elev": 0, "pace_sec": 726.9, "pace": "12:07"}, {"iso": "2026-09-14", "label": "Sep 14, 2026", "month": "2026-09", "time": "42:31", "dist": 3.8, "elev": 0, "pace_sec": 671.3, "pace": "11:11"}, {"iso": "2026-09-18", "label": "Sep 18, 2026", "month": "2026-09", "time": "44:32", "dist": 3.49, "elev": 0, "pace_sec": 765.6, "pace": "12:46"}, {"iso": "2026-09-28", "label": "Sep 28, 2026", "month": "2026-09", "time": "40:13", "dist": 3.22, "elev": 51, "pace_sec": 749.4, "pace": "12:29"}, {"iso": "2026-09-30", "label": "Sep 30, 2026", "month": "2026-09", "time": "25:18", "dist": 2.01, "elev": 103, "pace_sec": 755.2, "pace": "12:35"}, {"iso": "2026-10-01", "label": "Oct 01, 2026", "month": "2026-10", "time": "36:53", "dist": 3.04, "elev": 62, "pace_sec": 728.0, "pace": "12:08"}, {"iso": "2026-10-04", "label": "Oct 04, 2026", "month": "2026-10", "time": "49:13", "dist": 4.07, "elev": 51, "pace_sec": 725.6, "pace": "12:06"}, {"iso": "2026-10-06", "label": "Oct 06, 2026", "month": "2026-10", "time": "38:00", "dist": 3.0, "elev": 0, "pace_sec": 760.0, "pace": "12:40"}, {"iso": "2026-10-08", "label": "Oct 08, 2026", "month": "2026-10", "time": "35:37", "dist": 2.99, "elev": 66, "pace_sec": 714.7, "pace": "11:55"}, {"iso": "2026-10-12", "label": "Oct 12, 2026", "month": "2026-10", "time": "49:39", "dist": 4.2, "elev": 16, "pace_sec": 709.3, "pace": "11:49"}, {"iso": "2026-10-13", "label": "Oct 13, 2026", "month": "2026-10", "time": "36:19", "dist": 3.42, "elev": 7, "pace_sec": 637.1, "pace": "10:37"}, {"iso": "2026-10-20", "label": "Oct 20, 2026", "month": "2026-10", "time": "43:11", "dist": 3.48, "elev": 67, "pace_sec": 744.5, "pace": "12:25"}, {"iso": "2026-10-23", "label": "Oct 23, 2026", "month": "2026-10", "time": "44:17", "dist": 3.55, "elev": 49, "pace_sec": 748.5, "pace": "12:28"}, {"iso": "2026-10-25", "label": "Oct 25, 2026", "month": "2026-10", "time": "1:04:44", "dist": 5.19, "elev": 51, "pace_sec": 748.4, "pace": "12:28"}, {"iso": "2026-11-11", "label": "Nov 11, 2026", "month": "2026-11", "time": "39:00", "dist": 3.06, "elev": 62, "pace_sec": 764.7, "pace": "12:45"}, {"iso": "2026-11-16", "label": "Nov 16, 2026", "month": "2026-11", "time": "1:03:58", "dist": 5.14, "elev": 49, "pace_sec": 746.7, "pace": "12:27"}, {"iso": "2026-11-27", "label": "Nov 27, 2026", "month": "2026-11", "time": "45:31", "dist": 3.54, "elev": 50, "pace_sec": 771.5, "pace": "12:51"}];
+      const MONTHS_6 = ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"];
+
+      const COLOR_SAGE = "#5a9184";
+      const COLOR_TERRA = "#d4734d";
+
+      const tooltip = document.getElementById("chart-tooltip");
+
+      function showTip(evt, html) {
+        tooltip.innerHTML = html;
+        tooltip.style.opacity = "1";
+        const pad = 14;
+        let left = evt.clientX + pad;
+        let top = evt.clientY - 12;
+        const rect = tooltip.getBoundingClientRect();
+        if (left + rect.width > window.innerWidth - 10) {
+          left = evt.clientX - rect.width - pad;
+        }
+        if (top + rect.height > window.innerHeight - 10) {
+          top = window.innerHeight - rect.height - 10;
+        }
+        if (top < 10) top = 10;
+        tooltip.style.left = left + "px";
+        tooltip.style.top = top + "px";
+      }
+
+      function hideTip() {
+        tooltip.style.opacity = "0";
+      }
+
+      function fmtPace(sec) {
+        const m = Math.floor(sec / 60);
+        const s = Math.round(sec % 60);
+        if (s === 60) return `${m + 1}:00`;
+        return `${m}:${String(s).padStart(2, "0")}`;
+      }
+
+      function rollingAvg(arr, getter, win = 4) {
+        return arr.map((_, i) => {
+          const slice = arr.slice(Math.max(0, i - win + 1), i + 1);
+          return slice.reduce((acc, x) => acc + getter(x), 0) / slice.length;
+        });
+      }
+
+      const minT = new Date("2026-07-01T00:00:00").getTime();
+      const maxT = new Date("2026-12-22T23:59:59").getTime();
+      const spanT = maxT - minT;
+      const monthTicks = [
+        { ts: new Date("2026-07-01T12:00:00").getTime(), lbl: "JUL" },
+        { ts: new Date("2026-08-01T12:00:00").getTime(), lbl: "AUG" },
+        { ts: new Date("2026-09-01T12:00:00").getTime(), lbl: "SEP" },
+        { ts: new Date("2026-10-01T12:00:00").getTime(), lbl: "OCT" },
+        { ts: new Date("2026-11-01T12:00:00").getTime(), lbl: "NOV" },
+        { ts: new Date("2026-12-01T12:00:00").getTime(), lbl: "DEC" }
+      ];
+
+      function renderDistance() {
+        const W = 740, H = 240;
+        const pad = { top: 18, right: 20, bottom: 32, left: 38 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const times = RUNS.map((r) => new Date(r.iso + "T12:00:00").getTime());
+        const maxDist = 8;
+        const xOf = (t) => pad.left + ((t - minT) / spanT) * plotW;
+        const yOf = (d) => pad.top + plotH - (d / maxDist) * plotH;
+        const roll = rollingAvg(RUNS, (r) => r.dist, 4);
+
+        const grid = [0, 2, 4, 6, 8]
+          .map((v) => {
+            const y = yOf(v);
+            return `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" class="chart-grid-line"/>` +
+                   `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end">${v}</text>`;
+          })
+          .join("");
+
+        const xLabels = monthTicks
+          .map((m) => `<text x="${xOf(m.ts).toFixed(1)}" y="${H - 8}" text-anchor="middle">${m.lbl}</text>`)
+          .join("");
+
+        const lineD = RUNS.map((r, i) => `${i === 0 ? "M" : "L"} ${xOf(times[i]).toFixed(1)} ${yOf(roll[i]).toFixed(1)}`).join(" ");
+        const areaD = `${lineD} L ${xOf(times[times.length - 1]).toFixed(1)} ${yOf(0).toFixed(1)} L ${xOf(times[0]).toFixed(1)} ${yOf(0).toFixed(1)} Z`;
+
+        const dots = RUNS.map((r, i) => `
+          <circle cx="${xOf(times[i]).toFixed(1)}" cy="${yOf(r.dist).toFixed(1)}" r="4.2"
+            fill="${COLOR_SAGE}" stroke="#ffffff" stroke-width="1.5"
+            class="chart-point" data-idx="${i}" />`).join("");
+
+        document.getElementById("chart-distance").innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="chart-svg" role="img" aria-label="Run distance over time chart">
+            ${grid}
+            ${xLabels}
+            <path d="${areaD}" fill="${COLOR_SAGE}" opacity="0.10" />
+            <path d="${lineD}" fill="none" stroke="${COLOR_SAGE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            ${dots}
+          </svg>`;
+
+        document.querySelectorAll("#chart-distance .chart-point").forEach((el) => {
+          const r = RUNS[Number(el.getAttribute("data-idx"))];
+          el.addEventListener("mousemove", (e) =>
+            showTip(
+              e,
+              `<div><strong>${r.label}</strong></div>` +
+              `<div>${r.dist.toFixed(2)} mi · ${r.time}</div>` +
+              `<div class="chart-tooltip-muted">${r.pace} /mi · ${r.elev} ft</div>`
+            )
+          );
+          el.addEventListener("mouseleave", hideTip);
+        });
+      }
+
+      function renderPace() {
+        const W = 740, H = 240;
+        const pad = { top: 18, right: 20, bottom: 32, left: 48 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const times = RUNS.map((r) => new Date(r.iso + "T12:00:00").getTime());
+        const minPace = 600; // 10:00/mi top
+        const maxPace = 810; // 13:30/mi bottom
+        const xOf = (t) => pad.left + ((t - minT) / spanT) * plotW;
+        const yOf = (p) => pad.top + ((p - minPace) / (maxPace - minPace)) * plotH;
+        const roll = rollingAvg(RUNS, (r) => r.pace_sec, 4);
+
+        const grid = [600, 660, 720, 780]
+          .map((s) => {
+            const y = yOf(s);
+            return `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" class="chart-grid-line"/>` +
+                   `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end">${fmtPace(s)}</text>`;
+          })
+          .join("");
+
+        const xLabels = monthTicks
+          .map((m) => `<text x="${xOf(m.ts).toFixed(1)}" y="${H - 8}" text-anchor="middle">${m.lbl}</text>`)
+          .join("");
+
+        const lineD = RUNS.map((r, i) => `${i === 0 ? "M" : "L"} ${xOf(times[i]).toFixed(1)} ${yOf(roll[i]).toFixed(1)}`).join(" ");
+
+        const dots = RUNS.map((r, i) => {
+          const rad = Math.max(3.5, Math.min(8.0, 2.5 + r.dist * 0.76));
+          return `
+            <circle cx="${xOf(times[i]).toFixed(1)}" cy="${yOf(r.pace_sec).toFixed(1)}" r="${rad.toFixed(1)}"
+              fill="${COLOR_TERRA}" fill-opacity="0.84" stroke="#ffffff" stroke-width="1.4"
+              class="chart-point" data-idx="${i}" />`;
+        }).join("");
+
+        document.getElementById("chart-pace").innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="chart-svg" role="img" aria-label="Pace progression over time chart">
+            ${grid}
+            ${xLabels}
+            <path d="${lineD}" fill="none" stroke="${COLOR_TERRA}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            ${dots}
+          </svg>`;
+
+        document.querySelectorAll("#chart-pace .chart-point").forEach((el) => {
+          const r = RUNS[Number(el.getAttribute("data-idx"))];
+          el.addEventListener("mousemove", (e) =>
+            showTip(
+              e,
+              `<div><strong>${r.pace} /mi</strong></div>` +
+              `<div class="chart-tooltip-muted">${r.label}</div>` +
+              `<div>${r.dist.toFixed(2)} mi · ${r.time}</div>`
+            )
+          );
+          el.addEventListener("mouseleave", hideTip);
+        });
+      }
+
+      function renderMonthly() {
+        const byMonth = {};
+        MONTHS_6.forEach((m) => {
+          byMonth[m] = { month: m, miles: 0, count: 0 };
+        });
+        RUNS.forEach((r) => {
+          if (byMonth[r.month]) {
+            byMonth[r.month].miles += r.dist;
+            byMonth[r.month].count += 1;
+          }
+        });
+        const months = MONTHS_6.map((m) => byMonth[m]);
+
+        const W = 740, H = 216;
+        const pad = { top: 24, right: 20, bottom: 32, left: 38 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const maxM = 35;
+        const step = plotW / months.length;
+        const barW = Math.min(54, step * 0.52);
+
+        const grid = [0, 10, 20, 30]
+          .map((v) => {
+            const y = pad.top + plotH - (v / maxM) * plotH;
+            return `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" class="chart-grid-line"/>` +
+                   `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end">${v}</text>`;
+          })
+          .join("");
+
+        const bars = months
+          .map((m, i) => {
+            const cx = pad.left + i * step + step / 2;
+            const h = (m.miles / maxM) * plotH;
+            const y = pad.top + plotH - h;
+            const [yr, mo] = m.month.split("-");
+            const lbl = new Date(Number(yr), Number(mo) - 1, 1).toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+            const valLbl = m.miles > 0 ? m.miles.toFixed(1) : "0";
+            return `
+              <rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}"
+                rx="1.5" fill="${COLOR_SAGE}" opacity="${m.miles > 0 ? "0.84" : "0.2"}"
+                class="chart-point" data-idx="${i}" />
+              <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle">${valLbl}</text>
+              <text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle">${lbl}</text>`;
+          })
+          .join("");
+
+        document.getElementById("chart-monthly").innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="chart-svg" role="img" aria-label="Monthly outdoor running volume chart">
+            ${grid}
+            ${bars}
+          </svg>`;
+
+        document.querySelectorAll("#chart-monthly .chart-point").forEach((el) => {
+          const m = months[Number(el.getAttribute("data-idx"))];
+          el.addEventListener("mousemove", (e) =>
+            showTip(
+              e,
+              `<div><strong>${m.month}</strong></div>` +
+              `<div>${m.miles.toFixed(2)} mi · ${m.count} run${m.count === 1 ? "" : "s"}</div>`
+            )
+          );
+          el.addEventListener("mouseleave", hideTip);
+        });
+      }
+
+      renderDistance();
+      renderPace();
+      renderMonthly();
+    })();
+  </script>
+</body>
+</html>
