@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SREcon25 Americas talk by Samuel Fu and team on securing Netflix's distributed caching system handling 400M requests/second. Learn about certificate lifecycle management, debugging techniques, and security compliance at scale.">
+  <meta name="description" content="SREcon25 Americas talk on securing Netflix's distributed caching system handling 400M requests/second. Learn about certificate lifecycle management, debugging techniques, and security compliance at scale.">
   <title>Securing Distributed Cache — Samuel Fu</title>
   <link rel="canonical" href="https://www.samuelfu.com/securingcache/">
   <link rel="stylesheet" href="/styles.css">
@@ -16,30 +16,78 @@
   <div class="app">
     <main class="article-main">
       <article class="article-container">
-        <a class="back-link" href="/">← back</a>
-
-        <h1 class="article-title">Securing Distributed Cache: Achieving Secure-by-Default with Key Challenges &amp; Insights</h1>
-
-        <div class="article-meta">
-          <p><a class="company-link" href="https://www.usenix.org/conference/srecon25americas/presentation/goel" target="_blank" rel="noopener noreferrer">SREcon25 Americas</a> · March 27, 2025</p>
+        <div class="article-topbar">
+          <a class="back-link" href="/">← back</a>
+          <span class="article-eyebrow">02 · Systems Security</span>
         </div>
 
-        <div class="article-video">
-          <iframe
-            src="https://www.youtube.com/embed/FznMXU506F4"
-            title="SREcon25 Americas - Securing Distributed Cache"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
+        <header class="article-header">
+          <h1 class="article-title">Securing Distributed Cache: Achieving Secure-by-Default</h1>
 
-        <div class="article-body">
-          <p>In this <a class="company-link" href="https://www.usenix.org/conference/srecon25americas/presentation/goel" target="_blank" rel="noopener noreferrer">session</a>, we discuss a distributed caching system used at Netflix in multiple regions on a public cloud, handling 400 million requests per second and managing 14 petabytes of data. We focus on the intricacies of securing this system, including certificate lifecycle management, spurious policy lookup calls, and securing proxy calls for polyglot clients. We walk through our debugging journey with tools like CPU profiling and memory dumps, share key takeaways, and demonstrate how these techniques can be applied in any organization. This session provides practical lessons on retrofitting high-leverage systems for security compliance and executing global-scale rollouts effectively.</p>
+          <a class="article-banner" href="https://www.usenix.org/conference/srecon25americas/presentation/goel" target="_blank" rel="noopener noreferrer">
+            <svg class="article-banner-art" viewBox="0 0 800 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract twin protective arcs banner">
+              <defs>
+                <linearGradient id="cache-banner-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f5f7fb"/>
+                  <stop offset="50%" stop-color="#eef2f8"/>
+                  <stop offset="100%" stop-color="#e7ecf5"/>
+                </linearGradient>
+                <filter id="cb-b60" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="600">
+                  <feGaussianBlur stdDeviation="55"/>
+                </filter>
+                <filter id="cb-b26" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="600">
+                  <feGaussianBlur stdDeviation="26"/>
+                </filter>
+                <filter id="cb-b16" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="600">
+                  <feGaussianBlur stdDeviation="16"/>
+                </filter>
+                <filter id="cb-grain" x="0%" y="0%" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="29" stitchTiles="stitch"/>
+                  <feColorMatrix type="saturate" values="0"/>
+                </filter>
+              </defs>
+              <rect width="800" height="180" fill="url(#cache-banner-bg)"/>
+              <ellipse cx="180" cy="90" rx="220" ry="130" fill="#c5d8f4" opacity="0.55" filter="url(#cb-b60)"/>
+              <ellipse cx="640" cy="90" rx="220" ry="130" fill="#cbd3f2" opacity="0.55" filter="url(#cb-b60)"/>
+              <path d="M 420 175 A 120 120 0 0 1 420 5" fill="none" stroke="#5881ca" stroke-width="52" stroke-linecap="round" opacity="0.64" filter="url(#cb-b26)"/>
+              <path d="M 550 5 A 120 120 0 0 1 550 175" fill="none" stroke="#6c93d8" stroke-width="52" stroke-linecap="round" opacity="0.64" filter="url(#cb-b26)"/>
+              <circle cx="485" cy="90" r="54" fill="#ec8968" opacity="0.72" filter="url(#cb-b26)"/>
+              <circle cx="485" cy="90" r="26" fill="#fff8f2" opacity="0.88" filter="url(#cb-b16)"/>
+              <rect width="800" height="180" filter="url(#cb-grain)" opacity="0.14"/>
+            </svg>
+            <div class="article-banner-bar">
+              <span class="article-banner-source">
+                <span class="card-pub-mark">SREcon25 Americas</span>
+                <span class="card-arrow-box" aria-hidden="true">&#8599;</span>
+              </span>
+              <span class="article-banner-date">Mar 27, 2025</span>
+            </div>
+          </a>
+        </header>
 
-          <p class="article-cta">
-            <a class="company-link" href="https://www.usenix.org/conference/srecon25americas/presentation/goel" target="_blank" rel="noopener noreferrer">View session page on USENIX →</a>
-          </p>
-        </div>
+        <section class="article-section">
+          <h2 class="eyebrow">Talk Recording</h2>
+          <div class="article-video">
+            <iframe
+              src="https://www.youtube.com/embed/FznMXU506F4"
+              title="SREcon25 Americas - Securing Distributed Cache"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </section>
+
+        <section class="article-section">
+          <h2 class="eyebrow">Abstract</h2>
+          <div class="article-body">
+            <p>In this <a class="inline-link" href="https://www.usenix.org/conference/srecon25americas/presentation/goel" target="_blank" rel="noopener noreferrer">session</a>, we discuss a distributed caching system used at Netflix in multiple regions on a public cloud, handling 400 million requests per second and managing 14 petabytes of data. We focus on the intricacies of securing this system, including certificate lifecycle management, spurious policy lookup calls, and securing proxy calls for polyglot clients. We walk through our debugging journey with tools like CPU profiling and memory dumps, share key takeaways, and demonstrate how these techniques can be applied in any organization. This session provides practical lessons on retrofitting high-leverage systems for security compliance and executing global-scale rollouts effectively.</p>
+
+            <a class="article-cta-link" href="https://www.usenix.org/conference/srecon25americas/presentation/goel" target="_blank" rel="noopener noreferrer">
+              <span>View session page on USENIX</span>
+              <span class="card-arrow-box" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </section>
       </article>
     </main>
 
