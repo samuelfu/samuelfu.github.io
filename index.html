@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Samuel Fu — software engineer, member of technical staff at Valthos. Previously co-founder at Alchemize (YC P26), Netflix, and Lyft.">
+  <meta name="description" content="Samuel Fu — Member of Technical Staff at Valthos. Previously Co-Founder at Alchemize (YC P26), Netflix, and Lyft.">
   <title>Samuel Fu</title>
   <link rel="canonical" href="https://www.samuelfu.com/">
   <link rel="stylesheet" href="styles.css">
@@ -14,28 +14,154 @@
 </head>
 <body>
   <div class="app">
-    <main class="main-content">
-      <div class="content-container">
-        <div class="animation-container">
-          <canvas id="ascii-canvas" width="1100" height="1100" aria-label="Interactive ASCII wave art and personal photo canvas"></canvas>
+    <main class="editorial-container">
+      <section class="hero-section">
+        <h1 class="hero-name">Samuel Fu</h1>
+      </section>
+
+      <section class="section-block">
+        <h2 class="eyebrow">About</h2>
+        <div class="about-copy">
+          <p>
+            Member of Technical Staff at
+            <a class="inline-link" href="https://valthos.com" target="_blank" rel="noopener noreferrer">Valthos</a>.
+          </p>
+          <p>
+            Previously Co-Founder at
+            <a class="inline-link" href="https://tryalchemize.com" target="_blank" rel="noopener noreferrer">Alchemize</a> (YC P26),
+            data storage infrastructure at
+            <a class="inline-link" href="https://www.netflix.com" target="_blank" rel="noopener noreferrer">Netflix</a>,
+            and data streaming platform at
+            <a class="inline-link" href="https://www.lyft.com" target="_blank" rel="noopener noreferrer">Lyft</a>.
+          </p>
+          <p>
+            In my free time, I play
+            <span class="cello-trigger" tabindex="0">
+              cello
+              <span class="cello-popover">
+                <img src="images/cello.jpg" alt="Childhood cello photo">
+              </span>
+            </span>
+            and jazz piano, and I'm trying to run my first half marathon.
+          </p>
         </div>
-        <div class="text-container">
-          <div class="text-content">
-            <p class="name"><span class="hoverable-text" data-image="cello" tabindex="0">Samuel Fu</span></p>
-            <p class="main-text">software engineer, hobbyist <span class="hoverable-text" data-image="cello" tabindex="0">cellist</span> and jazz pianist</p>
-            <p class="main-text">member of technical staff at <a class="company-link" href="https://valthos.com" target="_blank" rel="noopener noreferrer">Valthos</a></p>
-            <p class="main-text">previously co-founder at <a class="company-link" href="https://tryalchemize.com" target="_blank" rel="noopener noreferrer">Alchemize</a> (YC P26), data storage infra at <a class="company-link" href="https://www.netflix.com" target="_blank" rel="noopener noreferrer">Netflix</a>, and data streaming platform at <a class="company-link" href="https://www.lyft.com" target="_blank" rel="noopener noreferrer">Lyft</a></p>
-            <p class="main-text section-break">writings &amp; talks: <a class="company-link" href="/writeaheadlog">Building a Resilient Data Platform with Write-Ahead Log</a>, <a class="company-link" href="/securingcache">Securing Distributed Cache</a></p>
-          </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="eyebrow">Writings &amp; Talks</h2>
+
+        <div class="cards-grid">
+          <a class="work-card" href="/writeaheadlog">
+            <div class="card-image-wrap">
+              <svg class="card-artwork" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract echo discs representing Write-Ahead Log">
+                <defs>
+                  <linearGradient id="wal-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f7f5f0"/>
+                    <stop offset="50%" stop-color="#f2f4f1"/>
+                    <stop offset="100%" stop-color="#e8eeec"/>
+                  </linearGradient>
+                  <filter id="wal-b85" filterUnits="userSpaceOnUse" x="-250" y="-250" width="1300" height="1300">
+                    <feGaussianBlur stdDeviation="78"/>
+                  </filter>
+                  <filter id="wal-b38" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200">
+                    <feGaussianBlur stdDeviation="38"/>
+                  </filter>
+                  <filter id="wal-b36" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200">
+                    <feGaussianBlur stdDeviation="36"/>
+                  </filter>
+                  <filter id="wal-b34" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200">
+                    <feGaussianBlur stdDeviation="34"/>
+                  </filter>
+                  <filter id="wal-b22" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200">
+                    <feGaussianBlur stdDeviation="22"/>
+                  </filter>
+                  <filter id="wal-grain" x="0%" y="0%" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="11" stitchTiles="stitch"/>
+                    <feColorMatrix type="saturate" values="0"/>
+                  </filter>
+                </defs>
+                <rect width="800" height="800" fill="url(#wal-bg)"/>
+                <ellipse cx="176" cy="200" rx="230" ry="200" fill="#c8ded6" opacity="0.55" filter="url(#wal-b85)"/>
+                <ellipse cx="624" cy="576" rx="240" ry="200" fill="#f5d1b2" opacity="0.55" filter="url(#wal-b85)"/>
+                <circle cx="256" cy="264" r="136" fill="#6da398" opacity="0.56" filter="url(#wal-b38)"/>
+                <circle cx="392" cy="376" r="148" fill="#d4a674" opacity="0.62" filter="url(#wal-b36)"/>
+                <circle cx="512" cy="480" r="154" fill="#e67c50" opacity="0.76" filter="url(#wal-b34)"/>
+                <circle cx="528" cy="464" r="86" fill="#fae0c2" opacity="0.72" filter="url(#wal-b22)"/>
+                <rect width="800" height="800" filter="url(#wal-grain)" opacity="0.14"/>
+              </svg>
+              <span class="card-index">01</span>
+              <div class="card-overlay-bar">
+                <span class="card-pub-mark">Netflix Tech Blog</span>
+                <span class="card-arrow-box" aria-hidden="true">&#8599;</span>
+              </div>
+            </div>
+            <p class="card-eyebrow">Data Platform · Sep 2025</p>
+            <h3 class="card-title">Building a Resilient Data Platform with Write-Ahead Log</h3>
+          </a>
+
+          <a class="work-card" href="/securingcache">
+            <div class="card-image-wrap">
+              <svg class="card-artwork" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract twin protective arcs representing Securing Distributed Cache">
+                <defs>
+                  <linearGradient id="cache-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f5f7fb"/>
+                    <stop offset="50%" stop-color="#eef2f8"/>
+                    <stop offset="100%" stop-color="#e7ecf5"/>
+                  </linearGradient>
+                  <filter id="cache-b90" filterUnits="userSpaceOnUse" x="-250" y="-250" width="1300" height="1300">
+                    <feGaussianBlur stdDeviation="82"/>
+                  </filter>
+                  <filter id="cache-b36" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200">
+                    <feGaussianBlur stdDeviation="36"/>
+                  </filter>
+                  <filter id="cache-b24" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200">
+                    <feGaussianBlur stdDeviation="24"/>
+                  </filter>
+                  <filter id="cache-b30" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200">
+                    <feGaussianBlur stdDeviation="30"/>
+                  </filter>
+                  <filter id="cache-b18" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1200">
+                    <feGaussianBlur stdDeviation="18"/>
+                  </filter>
+                  <filter id="cache-grain" x="0%" y="0%" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="29" stitchTiles="stitch"/>
+                    <feColorMatrix type="saturate" values="0"/>
+                  </filter>
+                </defs>
+                <rect width="800" height="800" fill="url(#cache-bg)"/>
+                <ellipse cx="176" cy="400" rx="220" ry="260" fill="#c5d8f4" opacity="0.55" filter="url(#cache-b90)"/>
+                <ellipse cx="624" cy="400" rx="220" ry="260" fill="#cbd3f2" opacity="0.55" filter="url(#cache-b90)"/>
+                <path d="M 283.2 576.1 A 218 218 0 0 1 283.2 207.9" fill="none" stroke="#5881ca" stroke-width="88" stroke-linecap="round" opacity="0.68" filter="url(#cache-b36)"/>
+                <path d="M 516.8 207.9 A 218 218 0 0 1 516.8 576.1" fill="none" stroke="#6c93d8" stroke-width="88" stroke-linecap="round" opacity="0.68" filter="url(#cache-b36)"/>
+                <path d="M 303.1 509.1 A 152 152 0 0 1 303.1 274.9" fill="none" stroke="#9ec2ec" stroke-width="42" stroke-linecap="round" opacity="0.66" filter="url(#cache-b24)"/>
+                <path d="M 496.9 274.9 A 152 152 0 0 1 496.9 509.1" fill="none" stroke="#9ec2ec" stroke-width="42" stroke-linecap="round" opacity="0.66" filter="url(#cache-b24)"/>
+                <circle cx="400" cy="392" r="88" fill="#ec8968" opacity="0.76" filter="url(#cache-b30)"/>
+                <circle cx="400" cy="392" r="44" fill="#fff8f2" opacity="0.88" filter="url(#cache-b18)"/>
+                <rect width="800" height="800" filter="url(#cache-grain)" opacity="0.14"/>
+              </svg>
+              <span class="card-index">02</span>
+              <div class="card-overlay-bar">
+                <span class="card-pub-mark">SREcon25</span>
+                <span class="card-arrow-box" aria-hidden="true">&#8599;</span>
+              </div>
+            </div>
+            <p class="card-eyebrow">Systems Security · Mar 2025</p>
+            <h3 class="card-title">Securing Distributed Cache: Achieving Secure-by-Default</h3>
+          </a>
         </div>
-      </div>
+      </section>
     </main>
+
     <footer class="footer">
-      <a class="footer-link" href="https://github.com/samuelfu" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="footer-link" href="https://www.linkedin.com/in/samuelfu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a class="footer-link" href="https://twitter.com/samuelsfu" target="_blank" rel="noopener noreferrer">Twitter</a>
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a class="footer-link" href="https://github.com/samuelfu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="footer-link" href="https://www.linkedin.com/in/samuelfu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="footer-link" href="https://twitter.com/samuelsfu" target="_blank" rel="noopener noreferrer">Twitter</a>
+        </div>
+        <span class="footer-note">SAMUELFU.COM</span>
+      </div>
     </footer>
   </div>
-  <script src="ascii.js" defer></script>
 </body>
 </html>
